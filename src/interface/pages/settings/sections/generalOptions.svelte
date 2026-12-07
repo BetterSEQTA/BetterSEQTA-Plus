@@ -32,7 +32,7 @@
       },
     },
     {
-      title: "Performance Mode",
+      title: "Performance mode",
       description:
         "Pauses heavy plugins, disables blur, and uses shorter smooth animations while SEQTA is open",
       id: 0,
@@ -45,7 +45,7 @@
     ...(!isEngage && !sidebarEditHidden
       ? [
           {
-            title: "Edit Sidebar Layout",
+            title: "Edit sidebar layout",
             description: "Reorder pages on the sidebar",
             id: 5,
             Component: Button,
@@ -56,7 +56,7 @@
             },
           },
           {
-            title: "Icon Only Sidebar",
+            title: "Icon only sidebar",
             description: "Show only icons in the sidebar for a compact layout",
             id: 14,
             Component: Switch,
@@ -78,7 +78,7 @@
       },
     },
     {
-      title: "12 Hour Time",
+      title: "12 hour time",
       description: "Prefer 12 hour time format for SEQTA",
       id: 9,
       Component: Switch,
@@ -88,7 +88,7 @@
       },
     },
     {
-      title: "Default Page",
+      title: "Default page",
       description: "Choose which page loads first when you open SEQTA",
       id: 10,
       Component: Select,
@@ -118,7 +118,7 @@
     ...(!isEngage
       ? [
           {
-            title: "News Feed Source",
+            title: "News feed source",
             description: "Choose the sources for your news feed",
             id: 11,
             Component: Select,
@@ -148,7 +148,7 @@
   <SettingsCard class="divide-y divide-zinc-200/60 dark:divide-zinc-700/40">
     {#each generalOptions as option (option.id)}
       <SettingRow {...option} {searchQuery} />
-      {#if option.id === 0 && $settingsState.performanceMode && matchesSearch(searchQuery, "Performance Mode", "Global Search", "Assessment Averages", "enable anyway", "paused")}
+      {#if option.id === 0 && $settingsState.performanceMode && matchesSearch(searchQuery, "Performance mode", "Global search", "Assessment averages", "enable anyway", "paused")}
         <div class="border-none -mt-px">
           <div
             class="mx-5 mb-4 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-4 py-3 dark:border-zinc-700/60 dark:bg-zinc-900/40"
@@ -180,11 +180,11 @@
   </SettingsCard>
 {/if}
 
-{#if matchesSearch(searchQuery, "Home Page Assessments", "Include Past Assessments", "Maximum Subjects", "Maximum Assessments per Subject")}
+{#if matchesSearch(searchQuery, "Home page assessments", "Include past assessments", "Maximum subjects", "Maximum assessments per subject")}
   <SettingsCard>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Home Page Assessments</h2>
+        <h2 class="text-sm font-medium">Home page assessments</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Limit upcoming assessments shown on the home page by subject
         </p>
@@ -194,7 +194,7 @@
       class="flex justify-between items-center px-4 py-3 pl-6 border-t border-zinc-100 dark:border-zinc-700/50"
     >
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Include Past Assessments</h2>
+        <h2 class="text-sm font-medium">Include past assessments</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Show past-due assessments from the upcoming list, matching the Assessments page
         </p>
@@ -210,7 +210,7 @@
       class="flex justify-between items-center px-4 py-3 pl-6 border-t border-zinc-100 dark:border-zinc-700/50"
     >
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Maximum Subjects</h2>
+        <h2 class="text-sm font-medium">Maximum subjects</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Number of subjects to include, ordered by soonest due date
         </p>
@@ -234,7 +234,7 @@
       class="flex justify-between items-center px-4 py-3 pl-6 border-t border-zinc-100 dark:border-zinc-700/50"
     >
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Maximum Assessments per Subject</h2>
+        <h2 class="text-sm font-medium">Maximum assessments per subject</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Assessments shown for each included subject
         </p>

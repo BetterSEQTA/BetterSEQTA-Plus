@@ -7,8 +7,8 @@
   border-radius: 50%;
   object-fit: cover;
   z-index: 4;
-  box-shadow: 0 0 0 3px #000000;
-  transition: box-shadow 200ms;
+  border: 3px solid #000000;
+  box-sizing: border-box;
 }
 
 .userInfosvgdiv:has(> .userInfoImg) > .userInfosvg {
@@ -16,11 +16,6 @@
 }
 
 .dark .userInfoImg {
-  box-shadow: 0 0 0 3px #ffffff;
+  border-color: #ffffff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .userInfoImg {
-    transition: none !important;
-  }
-}

@@ -261,8 +261,8 @@
             {#snippet marks({ context }: { context: ChartState<TrendPoint> })}
               <defs>
                 <linearGradient id={chartUid} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color={accentColor} stop-opacity="0.55" />
-                  <stop offset="100%" stop-color={accentColor} stop-opacity="0.04" />
+                  <stop offset="0%" stop-color={accentColor} stop-opacity="0.28" />
+                  <stop offset="100%" stop-color={accentColor} stop-opacity="0.02" />
                 </linearGradient>
               </defs>
 
@@ -290,7 +290,7 @@
                         : isOverall
                           ? accentColor
                           : "transparent"}
-                      fillOpacity={isOverall ? (showSubjectTrends ? 0.08 : 0.35) : 0}
+                      fillOpacity={isOverall ? (showSubjectTrends ? 0.06 : 0.22) : 0}
                     />
                   {/if}
                 {/each}

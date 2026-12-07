@@ -133,7 +133,7 @@
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   color: #fff;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--bsplus-house-color, rgba(255, 255, 255, 0.35));

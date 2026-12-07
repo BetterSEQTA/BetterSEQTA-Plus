@@ -30,16 +30,13 @@
 
 {#snippet TooltipLabel()}
   {#if label}
-    <div class="font-medium text-zinc-900 dark:text-white">{label}</div>
+    <div class="bsplus-analytics-chart-tooltip-label">{label}</div>
   {/if}
 {/snippet}
 
 <TooltipPrimitive.Root variant="none" portal={false}>
   <div
-    class={[
-      "grid min-w-36 items-start gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1.5 text-xs shadow-xl text-zinc-900 dark:text-white",
-      className,
-    ]}
+    class={["bsplus-analytics-chart-tooltip items-start", className]}
     {...restProps}
   >
     {#if !nestLabel}
@@ -75,12 +72,12 @@
               {#if nestLabel}
                 {@render TooltipLabel()}
               {/if}
-              <span class="text-zinc-500 dark:text-zinc-400">
+              <span class="bsplus-analytics-chart-tooltip-series">
                 {chart.config[item.key]?.label ?? item.label}
               </span>
             </div>
             {#if item.value != null && !Number.isNaN(Number(item.value))}
-              <span class="font-mono font-medium tabular-nums">
+              <span class="bsplus-analytics-chart-tooltip-value">
                 {item.value.toLocaleString()}
               </span>
             {/if}

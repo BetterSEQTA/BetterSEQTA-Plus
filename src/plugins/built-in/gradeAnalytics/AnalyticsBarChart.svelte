@@ -151,8 +151,8 @@
             bars: {
               stroke: "none",
               fill: accentColor,
-              rounded: "all",
-              radius: 10,
+              rounded: "top",
+              radius: 4,
               insets: { left: 4, right: 4 },
               motion: {
                 y: {

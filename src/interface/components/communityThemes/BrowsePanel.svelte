@@ -16,7 +16,7 @@
   </div>
 {:else if communityState.browseError}
   <div class="flex flex-col items-center justify-center py-24 text-center">
-    <h2 class="text-2xl font-bold">Couldn&apos;t load community themes</h2>
+    <h2 class="text-2xl font-semibold">Couldn&apos;t load community themes</h2>
     <p class="mt-3 text-zinc-600 dark:text-zinc-300">{communityState.browseError}</p>
     <button
       type="button"

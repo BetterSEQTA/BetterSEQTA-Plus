@@ -22,7 +22,7 @@
     {max}
     {step}
     bind:value={state}
-    style={`background: linear-gradient(to right, #30d259ad 0%, #30D259 ${percentage}%, #dddddd ${percentage}%)`}
+    style={`background: linear-gradient(to right, #52525b 0%, #52525b ${percentage}%, #e4e4e7 ${percentage}%)`}
     oninput={(e) => onChange(Number(e.currentTarget.value))}
     onchange={(e) => onChange(Number(e.currentTarget.value))}
     class="w-full h-1 rounded-full appearance-none cursor-pointer slider"
@@ -34,8 +34,9 @@
     -webkit-appearance: none;
     width: 24px;
     height: 24px;
-    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     background: white;
+    border: 1px solid #e4e4e7;
     cursor: pointer;
     border-radius: 50%;
   }
@@ -43,9 +44,9 @@
   .slider::-moz-range-thumb {
     width: 24px;
     height: 24px;
-    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     background: white;
-    color: #30d259ad;
+    border: 1px solid #e4e4e7;
     cursor: pointer;
     border-radius: 50%;
   }

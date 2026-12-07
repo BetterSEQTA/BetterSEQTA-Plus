@@ -222,7 +222,7 @@
 
   .bsplus-analytics-range-dash {
     color: var(--bsplus-analytics-muted);
-    font-weight: 700;
+    font-weight: 500;
     padding: 0 0.15rem;
   }
 
@@ -284,17 +284,14 @@
     border-radius: 50%;
     border: 2px solid var(--bsplus-analytics-accent);
     background: var(--bsplus-analytics-surface, #fff);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
     cursor: grab;
-    transition:
-      transform 0.12s var(--bsplus-analytics-ease, ease),
-      box-shadow 0.12s var(--bsplus-analytics-ease, ease);
+    transition: transform 0.12s var(--bsplus-analytics-ease, ease);
   }
 
   .bsplus-grade-range-slider-input:active::-webkit-slider-thumb {
     cursor: grabbing;
-    transform: scale(1.08);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    transform: scale(1.04);
   }
 
   .bsplus-grade-range-slider-input::-moz-range-thumb {
@@ -304,13 +301,13 @@
     border-radius: 50%;
     border: 2px solid var(--bsplus-analytics-accent);
     background: var(--bsplus-analytics-surface, #fff);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
     cursor: grab;
   }
 
   .bsplus-grade-range-slider-input:active::-moz-range-thumb {
     cursor: grabbing;
-    transform: scale(1.08);
+    transform: scale(1.04);
   }
 
   .bsplus-grade-range-slider :global(.bsplus-analytics-range-value) {

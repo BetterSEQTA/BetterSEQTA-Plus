@@ -62,11 +62,14 @@
 }
 
 .bsplus-friends-sync .bsplus-cal-trigger:hover:not(:disabled) {
-  transform: scale(1.03);
+  background: var(
+    --bsplus-cal-surface-muted,
+    color-mix(in srgb, var(--bsplus-cal-text, #fff) 8%, var(--bsplus-cal-surface, #232323))
+  ) !important;
 }
 
 .bsplus-friends-sync .bsplus-cal-trigger:active:not(:disabled) {
-  transform: scale(0.97);
+  opacity: 0.92;
 }
 
 .bsplus-friends-sync .bsplus-cal-trigger--busy {

@@ -299,7 +299,7 @@
         </div>
       {:else if error}
         <div class="flex flex-col items-center justify-center py-24 text-center max-w-lg mx-auto">
-          <h2 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          <h2 class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
             Couldn&apos;t load themes
           </h2>
           <p class="mt-3 text-zinc-600 dark:text-zinc-300">{error}</p>

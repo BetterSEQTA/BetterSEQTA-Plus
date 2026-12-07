@@ -159,9 +159,11 @@
 
 <div class="h-full overflow-auto">
     <!-- Header -->
-    <div class="sticky top-0 z-10 p-4 border-b bg-[#F1F1F3] dark:bg-zinc-900 dark:border-zinc-700">
-      <div class="flex justify-between items-center mb-4">
-        <h1 class="text-2xl font-bold">Explore Backgrounds {searchTerm ? `- "${searchTerm}"` : ''}</h1>
+    <div class="sticky top-0 z-10 border-b border-zinc-200/80 bg-zinc-50/80 p-4 dark:border-zinc-700/60 dark:bg-zinc-900/40">
+      <div class="mb-4 flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-zinc-900 dark:text-white">
+          Explore backgrounds{searchTerm ? ` — "${searchTerm}"` : ''}
+        </h1>
         <div class="flex gap-4 items-center">
           <select 
             bind:value={sortBy} 
@@ -191,18 +193,13 @@
     <!-- Background Grid -->
     <div class="p-4">
       {#if isLoading}
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {#each Array(9) as _}
-            <div class="overflow-hidden relative rounded-lg animate-pulse">
-              <!-- Image placeholder -->
-              <div class="w-full h-48 bg-zinc-200 dark:bg-zinc-800"></div>
-              <!-- Gradient overlay -->
-              <div class="absolute right-0 bottom-0 left-0 h-16 to-transparent bg-linear-to-t from-zinc-300 dark:from-zinc-700">
-                <!-- Title placeholder -->
-                <div class="absolute right-2 bottom-2 left-2">
-                  <div class="w-2/3 h-4 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
-                  <div class="mt-2 w-1/2 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
-                </div>
+            <div class="animate-pulse overflow-hidden rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-700/60 dark:bg-zinc-800">
+              <div class="h-48 bg-zinc-200 dark:bg-zinc-700"></div>
+              <div class="space-y-2 p-4">
+                <div class="h-4 w-2/3 rounded bg-zinc-200 dark:bg-zinc-700"></div>
+                <div class="h-3 w-1/2 rounded bg-zinc-200 dark:bg-zinc-700"></div>
               </div>
             </div>
           {/each}
@@ -212,7 +209,7 @@
           Error: {error}
         </div>
       {:else}
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {#each filteredBackgrounds.filter((bg: Background) => {
             if (activeTab === 'installed') return savedBackgrounds.includes(bg.id);
             if (activeTab === 'photos') return bg.type === 'image';
@@ -220,7 +217,7 @@
             return true;
           }) as background (background.id)}
             <div
-              class="overflow-hidden relative rounded-lg shadow-lg cursor-pointer group"
+              class="group relative cursor-pointer overflow-hidden rounded-xl border border-zinc-200/80 bg-white shadow-sm transition-all duration-200 hover:scale-[1.02] dark:border-zinc-700/60 dark:bg-zinc-800"
               onclick={() => toggleBackgroundInstallation(background)}
               onkeydown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -231,11 +228,11 @@
               tabindex="0"
             >
               {#if background.type === 'image'}
-                <img src={background.lowResUrl} alt={background.name} class="object-cover w-full h-48 transition-all duration-300 group-hover:scale-105" />
+                <img src={background.lowResUrl} alt={background.name} class="h-48 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
               {:else}
                 <video src={background.lowResUrl} class="object-cover w-full h-48" muted loop autoplay></video>
               {/if}
-              <div class={`flex absolute inset-0 justify-center items-center opacity-0 transition-opacity duration-300 bg-black/50 group-hover:opacity-100 ${installingBackgrounds.has(background.id) ? 'opacity-100' : ''}`}>
+              <div class={`absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${installingBackgrounds.has(background.id) ? 'opacity-100' : ''}`}>
                 {#if installingBackgrounds.has(background.id)}
                   <Spinner />
                 {:else if savedBackgrounds.includes(background.id)}
@@ -259,7 +256,7 @@
 
 {#if settingsState.devMode}
   <div class="p-4 mt-8 rounded-sm bg-zinc-100 dark:bg-zinc-800">
-    <h3 class="mb-2 font-bold">Debug Info:</h3>
+    <h3 class="mb-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">Debug info</h3>
     <p>{debugInfo}</p>
     <p>Total backgrounds: {backgrounds.length}</p>
     <p>Categories: {categories.join(', ') || '<empty>'}</p>

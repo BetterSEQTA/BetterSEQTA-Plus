@@ -18,7 +18,7 @@
 <div class="relative flex h-full min-h-0 flex-col overflow-hidden text-zinc-900 dark:text-white">
   <div class="shrink-0 border-b border-zinc-200/60 px-6 py-4 dark:border-zinc-700/50">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="inline-flex rounded-xl bg-zinc-200/80 p-1 dark:bg-zinc-800/80">
+      <div class="inline-flex rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-zinc-700/60 dark:bg-zinc-900/50">
         <button
           type="button"
           class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {communityState.innerTab ===

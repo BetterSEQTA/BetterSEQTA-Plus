@@ -61,7 +61,7 @@
   );
   const field = "feedback-field w-full px-3 py-2.5 text-[18px] rounded-lg border   ";
   const btn =
-    "px-4 py-2 text-[18px] font-medium rounded-lg transition-all duration-200 hover:scale-105 active:scale-95    disabled:opacity-50";
+    "px-4 py-2 text-[18px] font-medium rounded-lg transition-all duration-200 hover:scale-[1.02] active:scale-95    disabled:opacity-50";
   const btnMuted = $derived(
     `${btn} ${isDark ? "bg-zinc-700 text-zinc-200" : "bg-zinc-200 text-zinc-700"}`,
   );
@@ -197,7 +197,7 @@
   >
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
-      class="feedback-dialog pointer-events-auto w-full max-w-lg max-h-[min(90dvh,100%)] rounded-2xl shadow-2xl border text-[18px] {isDark
+      class="feedback-dialog pointer-events-auto w-full max-w-lg max-h-[min(90dvh,100%)] rounded-2xl shadow-lg border text-[18px] {isDark
         ? 'bg-zinc-800 text-white border-zinc-700'
         : 'bg-white text-zinc-900 border-zinc-200'}"
       onclick={(e) => e.stopPropagation()}
@@ -256,7 +256,7 @@
 
       <div class="feedback-panel__body overflow-y-auto overscroll-contain px-5 pb-5 pt-4">
         {#if panelKey === "send-success" && successId}
-          <h2 id="feedback-modal-title" class="mb-3 text-xl font-bold">Thanks for the feedback</h2>
+          <h2 id="feedback-modal-title" class="mb-3 text-xl font-medium">Thanks for the feedback</h2>
           <p class="mb-2 text-zinc-600 dark:text-zinc-300">Reference ID:</p>
           <p
             class="mb-4 px-3 py-2 font-mono text-base rounded-lg {isDark
@@ -274,7 +274,7 @@
             <button type="button" class={btnPrimary} onclick={onClose}>Done</button>
           </div>
         {:else if panelKey === "send-form"}
-          <h2 id="feedback-modal-title" class="mb-1 text-xl font-bold">Send feedback</h2>
+          <h2 id="feedback-modal-title" class="mb-1 text-xl font-medium">Send feedback</h2>
           <p class="mb-4 text-zinc-600 dark:text-zinc-400">
             Anonymous by default. Contact and school details are optional.
           </p>
@@ -386,7 +386,7 @@
           </div>
         {:else if isStatusDetailKey(panelKey) && selectedItem}
           <div class="flex items-start justify-between gap-3 mb-3">
-            <h2 id="feedback-modal-title" class="text-xl font-bold">Feedback status</h2>
+            <h2 id="feedback-modal-title" class="text-xl font-medium">Feedback status</h2>
             <button
               type="button"
               class="{btnMuted} text-base! px-3! py-1.5!"
@@ -406,9 +406,7 @@
                 ? 'border-zinc-700 bg-zinc-900/50'
                 : 'border-zinc-200 bg-zinc-50'}"
             >
-              <p class="mb-1 text-base font-semibold uppercase tracking-wide text-zinc-500">
-                Response
-              </p>
+              <p class="mb-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">Response</p>
               <p class="whitespace-pre-wrap">{selectedItem.response}</p>
             </div>
           {:else}
@@ -430,7 +428,7 @@
           </div>
         {:else}
           <div class="flex items-start justify-between gap-3 mb-3">
-            <h2 id="feedback-modal-title" class="text-xl font-bold">My feedback</h2>
+            <h2 id="feedback-modal-title" class="text-xl font-medium">My feedback</h2>
             <button
               type="button"
               class="{btnMuted} text-base! px-3! py-1.5!"

@@ -124,7 +124,7 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     bind:this={background}
-    class="flex absolute top-0 left-0 z-50 justify-center items-center w-full h-full shadow-2xl cursor-pointer bg-black/20 border border-[#DDDDDD]/30 dark:border-[#38373D]/30 {$settingsState.DarkMode
+    class="flex absolute top-0 left-0 z-50 justify-center items-center w-full h-full cursor-pointer bg-black/20 {$settingsState.DarkMode
       ? 'dark'
       : ''}"
     onclick={handleBackgroundClick}

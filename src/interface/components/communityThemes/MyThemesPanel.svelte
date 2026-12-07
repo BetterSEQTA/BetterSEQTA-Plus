@@ -73,7 +73,7 @@
 
 {#if !communityState.cloudLoggedIn}
   <div class="mx-auto flex max-w-md flex-col items-center py-20 text-center">
-    <h2 class="text-2xl font-bold">Sign in to manage your themes</h2>
+    <h2 class="text-2xl font-semibold">Sign in to manage your themes</h2>
     <p class="mt-3 text-zinc-600 dark:text-zinc-300">
       Submit themes for review and track pending, approved, or rejected submissions.
     </p>
@@ -108,7 +108,7 @@
       <ul class="mt-3 space-y-3">
         {#each localThemes as theme (theme.id)}
           <li
-            class="flex flex-wrap items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-800"
+            class="flex flex-wrap items-center gap-4 rounded-xl border border-zinc-200/80 bg-white p-4 shadow-sm dark:border-zinc-700/60 dark:bg-zinc-800"
           >
             {#if theme.coverImage}
               <ThemeBlobImage
@@ -199,7 +199,7 @@
         <li>
           <button
             type="button"
-            class="flex w-full items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-300 hover:shadow-xs dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-600"
+            class="flex w-full items-center gap-4 rounded-xl border border-zinc-200/80 bg-white p-4 text-left shadow-sm transition-all duration-200 hover:scale-[1.02] hover:border-zinc-300 dark:border-zinc-700/60 dark:bg-zinc-800 dark:hover:border-zinc-600"
             onclick={() => void communityState.openDetail(theme)}
           >
             {#if theme.coverImage}

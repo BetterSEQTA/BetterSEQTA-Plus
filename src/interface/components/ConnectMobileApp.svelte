@@ -128,11 +128,11 @@
     transition:fade={{ duration: 150 }}>
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
-      class="p-6 mx-4 w-full max-w-sm bg-white rounded-2xl shadow-2xl dark:bg-zinc-800"
+      class="p-6 mx-4 w-full max-w-sm bg-white rounded-2xl shadow-lg dark:bg-zinc-800"
       onclick={(e) => e.stopPropagation()}
       onkeydown={(e) => e.stopPropagation()}>
       <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Scan with DesQTA</h2>
+        <h2 class="text-lg font-medium text-zinc-900 dark:text-white">Scan with DesQTA</h2>
         <button
           type="button"
           onclick={closeModal}

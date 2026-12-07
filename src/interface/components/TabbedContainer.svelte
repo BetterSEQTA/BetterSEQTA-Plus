@@ -37,7 +37,7 @@
   >
     <div class="flex relative">
       <div
-        class="absolute top-0 left-0 z-0 h-full bg-linear-to-tr dark:from-[#38373D]/80 dark:to-[#38373D] from-[#DDDDDD]/80 to-[#DDDDDD] rounded-full opacity-40 tab-width"
+        class="tab-width absolute top-0 left-0 z-0 h-full rounded-full bg-zinc-200/90 dark:bg-zinc-700/90"
         style={`width: ${100 / Math.max(1, tabs.length)}%; transform: translateX(${activeTab * 100}%); transition: transform ${fullMotionEffectsEnabled() ? 250 : 0}ms cubic-bezier(0.22, 1, 0.36, 1)`}
       ></div>
       {#each tabs as { title }, index}

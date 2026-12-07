@@ -549,7 +549,7 @@
   <div
     class="flex flex-col h-full min-h-0 overflow-hidden bg-white dark:bg-zinc-800 dark:text-white text-[18px] {standalone
       ? ''
-      : 'rounded-xl shadow-2xl border border-zinc-200/60 dark:border-zinc-700/60'}"
+      : 'rounded-xl shadow-lg border border-zinc-200/60 dark:border-zinc-700/60'}"
   >
     <StoreHeader
       searchTerm={storeSearchTerm}
@@ -823,7 +823,7 @@
 
 {#if standalone}
   <div
-    class="relative w-[384px] h-[600px] no-scrollbar shadow-2xl overflow-clip {$settingsState.DarkMode
+    class="relative w-[384px] h-[600px] no-scrollbar shadow-lg overflow-clip {$settingsState.DarkMode
       ? 'dark'
       : ''}"
   >
@@ -850,7 +850,7 @@
     ></button>
 
     <div
-      class="settings-panel absolute z-10 no-scrollbar overflow-clip bg-white dark:bg-zinc-800 shadow-2xl border border-zinc-200/60 dark:border-zinc-700/60"
+      class="settings-panel absolute z-10 no-scrollbar overflow-clip bg-white dark:bg-zinc-800 shadow-lg border border-zinc-200/60 dark:border-zinc-700/60"
       class:settings-panel--expanded={expanded}
       bind:this={settingsPanel}
       data-settings-panel

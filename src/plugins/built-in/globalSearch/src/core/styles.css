@@ -38,20 +38,15 @@
 }
 
 .search-trigger-anchor.is-indexing {
-  /* Very soft “rear card” edge — tweak opacity if SEQTA chrome is noisy */
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 3px 8px rgba(0, 0, 0, 0.14),
-    1px 3px 0 rgba(139, 92, 246, 0.14),
-    0 2px 6px rgba(0, 0, 0, 0.08);
+    0 3px 10px rgba(0, 0, 0, 0.16);
 }
 
 .dark .search-trigger-anchor.is-indexing {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 4px 12px rgba(0, 0, 0, 0.5),
-    1px 3px 0 rgba(167, 139, 250, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.25);
+    0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .search-trigger {
@@ -130,18 +125,25 @@
   background-color: rgba(255, 230, 100, 0.4);
 }
 
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(300%);
-  }
+.search-result-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  font-family: IconFamily;
+  font-size: 1.125rem;
+  background: #e4e4e7;
+  color: #3f3f46;
 }
 
-.animate-shimmer {
-  animation: shimmer 2s infinite;
+.dark .search-result-icon {
+  background: rgb(63 63 70 / 0.9);
+  color: #f4f4f5;
 }
+
 
 /*
  * Thin track flush under `.search-trigger` — same width as chip, shared
@@ -182,7 +184,7 @@
   position: relative;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #38bdf8, #2563eb);
+  background: #3b82f6;
   transition:
     width 0.35s cubic-bezier(0.2, 0.7, 0.35, 1),
     background 0.25s ease;
@@ -197,16 +199,9 @@
 }
 
 .search-progress-bar-wrapper.is-rough-complete .search-progress-bar {
-  background: linear-gradient(90deg, #f87171, #dc2626);
+  background: #dc2626;
 }
 
-.search-progress-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  animation: shimmer 2s infinite;
-}
 /*
  * Progress label sits as a flex child immediately to the right of the
  * search button (gap is provided by .search-trigger-wrapper). It's hidden

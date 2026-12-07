@@ -208,7 +208,7 @@ transition:fade
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 bind:this={modalElement}
-class="flex w-full max-w-[600px] h-fit max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl shadow-black/30 dark:border-zinc-700 dark:bg-zinc-800 cursor-auto transition-colors duration-200"
+class="flex w-full max-w-[600px] h-fit max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-700/60 dark:bg-zinc-800 cursor-auto transition-colors duration-200"
 onclick={(e) => e.stopPropagation()}
 onkeydown={(e) => e.stopPropagation()}
 role="dialog"
@@ -220,7 +220,7 @@ tabindex="-1"
 <div class="absolute top-0 right-0 flex gap-1 items-center">
 <button
 type="button"
-class="p-2 text-xl font-bold text-gray-600 font-IconFamily dark:text-gray-200 transition-colors duration-200 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-800"
+class="rounded-lg p-2 font-IconFamily text-xl text-zinc-600 transition-colors duration-200 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/10"
 onclick={() => hideModal()}
 aria-label="Close"
 >
@@ -228,7 +228,7 @@ aria-label="Close"
 </button>
 </div>
 <div class="flex flex-wrap items-center gap-2 pr-12 mb-2">
-<h2 class="text-2xl font-bold text-zinc-900 dark:text-white">
+<h2 class="text-2xl font-semibold text-zinc-900 dark:text-white">
 {theme.name}
 </h2>
 {#if isCommunity}
@@ -301,7 +301,7 @@ onemblaInit={heroInit}
 <button
 type="button"
 onclick={heroPrev}
-class="p-2 rounded-full bg-zinc-200 dark:bg-zinc-700 transition-all duration-200 hover:scale-105 active:scale-95 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+class="rounded-full bg-zinc-200 p-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] dark:bg-zinc-700 dark:text-white"
 aria-label="Previous hero slide"
 >
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={1.5} stroke="currentColor" class="w-5 h-5">
@@ -311,7 +311,7 @@ aria-label="Previous hero slide"
 <button
 type="button"
 onclick={heroNext}
-class="p-2 rounded-full bg-zinc-200 dark:bg-zinc-700 transition-all duration-200 hover:scale-105 active:scale-95 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+class="rounded-full bg-zinc-200 p-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] dark:bg-zinc-700 dark:text-white"
 aria-label="Next hero slide"
 >
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={1.5} stroke="currentColor" class="w-5 h-5">
@@ -325,11 +325,11 @@ aria-label="Next hero slide"
 {/if}
 {#if hasFlavours}
 {@const masterThumb = masterCarouselImageUrl(theme)}
-<p class="mb-2 text-sm font-semibold text-zinc-800 dark:text-zinc-100">Variants</p>
+<p class="mb-2 text-sm font-medium text-zinc-800 dark:text-zinc-100">Variants</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 w-full">
 {#if currentThemes.includes(theme.id)}
 <div
-class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-left shadow-md border border-zinc-400/70 dark:border-zinc-500 group ring-1 ring-black/10 dark:ring-white/10"
+class="relative w-full overflow-hidden rounded-xl min-h-38 sm:min-h-44 text-left border border-zinc-300/80 dark:border-zinc-600 group"
 >
 {#if masterThumb}
                   <img src={masterThumb} alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]" draggable="false" />
@@ -343,7 +343,7 @@ class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-lef
 <span class="inline-block w-10 h-10 animate-spin rounded-full border-2 border-white border-t-transparent align-middle"></span>
 </span>
 {/if}
-<span class="text-lg sm:text-xl font-bold text-white drop-shadow-md tracking-tight leading-snug">
+<span class="text-lg sm:text-xl font-semibold text-white drop-shadow-md leading-snug">
 {theme.id === selectedThemeId ? 'Applied · ' : ''}{theme.name}
 </span>
 <span class="mt-1 text-sm font-medium text-white/85">Master · Installed</span>
@@ -375,7 +375,7 @@ Remove
 type="button"
 onclick={() => onMasterVariantClick('install')}
 disabled={installingId !== null}
-class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-left shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-800 disabled:opacity-70 group ring-1 ring-black/10 dark:ring-white/10"
+class="relative w-full overflow-hidden rounded-xl min-h-38 sm:min-h-44 text-left border border-zinc-200/80 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] dark:border-zinc-600 disabled:opacity-70 group"
 title="Install {theme.name} (master)"
 >
 {#if masterThumb}
@@ -390,7 +390,7 @@ title="Install {theme.name} (master)"
 <span class="inline-block w-10 h-10 animate-spin rounded-full border-2 border-white border-t-transparent align-middle"></span>
 </span>
 {/if}
-<span class="text-lg sm:text-xl font-bold text-white drop-shadow-md tracking-tight leading-snug">{theme.name}</span>
+<span class="text-lg sm:text-xl font-semibold text-white drop-shadow-md leading-snug">{theme.name}</span>
 <span class="mt-1 text-sm font-medium text-white/85">Master</span>
 </div>
 </button>
@@ -399,7 +399,7 @@ title="Install {theme.name} (master)"
 {@const thumb = flavourCarouselImageUrl(f)}
 {#if currentThemes.includes(f.id)}
 <div
-class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-left shadow-md border border-zinc-400/70 dark:border-zinc-500 group ring-1 ring-black/10 dark:ring-white/10"
+class="relative w-full overflow-hidden rounded-xl min-h-38 sm:min-h-44 text-left border border-zinc-300/80 dark:border-zinc-600 group"
 >
 {#if thumb}
                     <img src={thumb} alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]" draggable="false" />
@@ -413,7 +413,7 @@ class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-lef
 <span class="inline-block w-10 h-10 animate-spin rounded-full border-2 border-white border-t-transparent align-middle"></span>
 </span>
 {/if}
-<span class="text-lg sm:text-xl font-bold text-white drop-shadow-md tracking-tight leading-snug">
+<span class="text-lg sm:text-xl font-semibold text-white drop-shadow-md leading-snug">
 {f.id === selectedThemeId ? 'Applied · ' : ''}{f.name}
 </span>
 <span class="mt-1 text-sm font-medium text-white/85">Installed</span>
@@ -445,7 +445,7 @@ Remove
 type="button"
 onclick={() => onFlavourClick(flavourIdx, f.id, 'install')}
 disabled={installingId !== null}
-class="relative w-full overflow-hidden rounded-2xl min-h-38 sm:min-h-44 text-left shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-800 disabled:opacity-70 group ring-1 ring-black/10 dark:ring-white/10"
+class="relative w-full overflow-hidden rounded-xl min-h-38 sm:min-h-44 text-left border border-zinc-200/80 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] dark:border-zinc-600 disabled:opacity-70 group"
 title="Install {f.name}"
 >
 {#if thumb}
@@ -460,7 +460,7 @@ title="Install {f.name}"
 <span class="inline-block w-10 h-10 animate-spin rounded-full border-2 border-white border-t-transparent align-middle"></span>
 </span>
 {/if}
-<span class="text-lg sm:text-xl font-bold text-white drop-shadow-md tracking-tight leading-snug">{f.name}</span>
+<span class="text-lg sm:text-xl font-semibold text-white drop-shadow-md leading-snug">{f.name}</span>
 </div>
 </button>
 {/if}
@@ -474,7 +474,7 @@ title="Install {f.name}"
 {#if showFavorites && toggleFavorite && theme}
 <button
 type="button"
-class="flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-800 {theme.is_favorited ? 'text-red-500 bg-red-500/10 dark:bg-red-500/20' : 'bg-zinc-200 dark:bg-zinc-700 dark:text-white hover:bg-zinc-300 dark:hover:bg-zinc-600'}"
+class="flex items-center gap-2 rounded-lg px-4 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] {theme.is_favorited ? 'text-red-500 bg-red-500/10 dark:bg-red-500/20' : 'bg-zinc-200 dark:bg-zinc-700 dark:text-white hover:bg-zinc-300 dark:hover:bg-zinc-600'}"
 onclick={handleFavoriteClick}
 title={isLoggedIn ? (theme.is_favorited ? 'Remove from favorites' : 'Add to favorites') : 'Sign in to favorite themes'}
 aria-label={theme.is_favorited ? 'Unfavorite' : 'Favorite'}
@@ -516,7 +516,7 @@ class="relative flex justify-center items-center px-4 py-2 min-w-32 rounded-lg t
 type="button"
 onclick={() => runRemove(theme.id)}
 disabled={installingId !== null}
-class="relative flex justify-center items-center px-4 py-2 min-w-32 text-black rounded-lg dark:text-white bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600/50 hover:bg-zinc-200 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-70"
+class="relative flex min-w-32 items-center justify-center rounded-lg bg-zinc-300 px-4 py-2 text-black transition-all duration-200 hover:scale-[1.02] hover:bg-zinc-200 active:scale-[0.98] disabled:opacity-70 dark:bg-zinc-700 dark:text-white dark:hover:bg-zinc-600/50"
 >
 {#if installingId === theme.id}
 <svg class="absolute w-4 h-4 animate-spin" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -530,7 +530,7 @@ class="relative flex justify-center items-center px-4 py-2 min-w-32 text-black r
 type="button"
 onclick={() => runInstall(theme.id)}
 disabled={installingId !== null}
-class="relative flex justify-center items-center px-4 py-2 min-w-32 text-black rounded-lg dark:text-white bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600/50 hover:bg-zinc-200 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-70"
+class="relative flex min-w-32 items-center justify-center rounded-lg bg-zinc-300 px-4 py-2 text-black transition-all duration-200 hover:scale-[1.02] hover:bg-zinc-200 active:scale-[0.98] disabled:opacity-70 dark:bg-zinc-700 dark:text-white dark:hover:bg-zinc-600/50"
 >
 {#if installingId === theme.id}
 <svg class="absolute w-4 h-4 animate-spin" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -544,7 +544,7 @@ class="relative flex justify-center items-center px-4 py-2 min-w-32 text-black r
 </div>
 {#if relatedThemes.length > 0}
 <div class="pt-6 mt-6 border-t border-zinc-200 dark:border-zinc-700"></div>
-<h3 class="mb-4 text-lg font-bold text-zinc-900 dark:text-white">
+<h3 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
 Related themes
 </h3>
 <div class="grid grid-cols-1 gap-4 pb-2 sm:grid-cols-2">
@@ -554,14 +554,13 @@ type="button"
 onclick={() => {
 hideModal(relatedTheme)
 }}
-class="relative z-0 hover:z-20 w-full cursor-pointer rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.02]"
+class="relative z-0 w-full cursor-pointer overflow-hidden rounded-xl transition-all duration-200 hover:z-20 hover:scale-[1.02]"
 >
-<div class="bg-gray-50 w-full transition-all duration-500 ease-out relative group group/card flex flex-col hover:shadow-xl dark:hover:shadow-white/10 hover:shadow-white/80 dark:bg-zinc-800 dark:border-white/10 h-auto rounded-xl overflow-clip border border-zinc-200 dark:border-zinc-700">
-<div class="absolute bottom-1 left-3 z-10 mb-1 text-xl font-bold text-white transition-all duration-500 group-hover:-translate-y-0.5">
+<div class="related-theme-card relative flex h-auto w-full flex-col overflow-clip rounded-xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-700/60 dark:bg-zinc-800">
+<div class="absolute bottom-1 left-3 z-10 mb-1 text-lg font-semibold text-white">
 {relatedTheme.name}
 </div>
-<div class="absolute bottom-0 z-0 w-full h-3/4 to-transparent from-black/80 bg-linear-to-t"></div>
-<img src={relatedTheme.marqueeImage || relatedTheme.coverImage} alt="" class="object-cover w-full h-48" />
+<img src={relatedTheme.marqueeImage || relatedTheme.coverImage} alt="" class="h-48 w-full object-cover" />
 </div>
 </button>
 {/each}
@@ -572,7 +571,7 @@ class="relative z-0 hover:z-20 w-full cursor-pointer rounded-xl overflow-hidden 
 <div class="flex justify-center items-center p-8 text-zinc-600 dark:text-zinc-300">
 <button
 type="button"
-class="px-4 py-2 rounded-lg bg-zinc-200 dark:bg-zinc-700 transition-all duration-200 hover:scale-105 active:scale-95 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-800"
+class="rounded-lg bg-zinc-200 px-4 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] dark:bg-zinc-700 dark:text-white"
 onclick={() => hideModal()}
 >
 Close
@@ -581,3 +580,22 @@ Close
 {/if}
 </div>
 </div>
+
+<style>
+  .related-theme-card::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 92%) 0%,
+      rgb(0 0 0 / 85%) 18%,
+      rgb(0 0 0 / 68%) 36%,
+      rgb(0 0 0 / 42%) 54%,
+      rgb(0 0 0 / 16%) 72%,
+      transparent 88%
+    );
+    content: '';
+    pointer-events: none;
+  }
+</style>

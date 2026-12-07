@@ -117,23 +117,11 @@ export type TrendSeries = {
   isOverall?: boolean;
 };
 
-const SUBJECT_CHART_COLORS = [
-  "#2563eb",
-  "#16a34a",
-  "#ca8a04",
-  "#9333ea",
-  "#0891b2",
-  "#ea580c",
-  "#db2777",
-  "#4f46e5",
-  "#0d9488",
-  "#b45309",
-  "#7c3aed",
-  "#dc2626",
-];
+const SUBJECT_CHART_ACCENT_MIX = [84, 70, 56, 44, 34, 26] as const;
 
 export function subjectChartColor(index: number): string {
-  return SUBJECT_CHART_COLORS[index % SUBJECT_CHART_COLORS.length];
+  const pct = SUBJECT_CHART_ACCENT_MIX[index % SUBJECT_CHART_ACCENT_MIX.length];
+  return `color-mix(in srgb, var(--bsplus-analytics-accent) ${pct}%, var(--bsplus-analytics-muted))`;
 }
 
 function periodKeyForAssessment(assessment: Assessment, useMonthlyGrouping: boolean): string {

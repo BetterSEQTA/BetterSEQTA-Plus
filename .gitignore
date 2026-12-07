@@ -6,6 +6,7 @@ pnpm-lock.yaml
 betterseqtaplus-safari/
 coverage/
 dist/
+update-videos/
 
 # Copied in by postinstall
 src/public/resources/ort/ort-wasm-simd-threaded.jsep.mjs

@@ -34,7 +34,10 @@
 </script>
 
 {#if slides.length > 0}
-  <div class="relative w-full overflow-clip rounded-xl ring-1 ring-black/10 transition-opacity dark:ring-white/10" transition:fade>
+  <div
+    class="relative w-full overflow-clip rounded-xl border border-zinc-200/80 shadow-sm transition-opacity dark:border-zinc-700/60"
+    transition:fade
+  >
     <div
       class="w-full overflow-hidden"
       use:emblaCarouselSvelte={{ options, plugins }}
@@ -70,7 +73,7 @@
               </div>
             {/if}
             <div class="absolute bottom-0 left-0 z-2 p-8">
-              <h2 class="text-4xl font-bold text-white">{slide.title}</h2>
+              <h2 class="text-4xl font-semibold text-white">{slide.title}</h2>
               {#if slide.subtitle}
                 <p class="text-lg font-medium text-white/95 mt-1 line-clamp-2">{slide.subtitle}</p>
               {/if}

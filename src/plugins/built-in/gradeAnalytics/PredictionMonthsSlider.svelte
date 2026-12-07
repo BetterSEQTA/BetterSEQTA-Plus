@@ -120,7 +120,7 @@
     border-radius: 50%;
     border: 2px solid var(--bsplus-analytics-accent);
     background: var(--bsplus-analytics-surface, #fff);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
     cursor: grab;
   }
 
@@ -130,7 +130,7 @@
     border-radius: 50%;
     border: 2px solid var(--bsplus-analytics-accent);
     background: var(--bsplus-analytics-surface, #fff);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
     cursor: grab;
   }
 </style>

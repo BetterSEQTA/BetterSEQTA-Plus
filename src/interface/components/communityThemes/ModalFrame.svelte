@@ -27,7 +27,7 @@
     }}
   >
     <div
-      class="max-h-[90dvh] w-full overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-700 dark:bg-zinc-800 {maxWidthClass}"
+      class="max-h-[90dvh] w-full overflow-y-auto rounded-xl border border-zinc-200/80 bg-white p-6 shadow-sm dark:border-zinc-700/60 dark:bg-zinc-800 {maxWidthClass}"
       role="dialog"
       aria-modal="true"
       aria-labelledby={labelledBy}

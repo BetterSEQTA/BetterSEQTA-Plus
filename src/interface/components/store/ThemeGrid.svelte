@@ -66,19 +66,17 @@
     </div>
   {:else}
     <div class="absolute top-0 flex h-96 w-full flex-col items-center justify-center text-center">
-      <h1
-        class="mt-4 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl"
-      >
-        That doesn't exist! 😭😭😭
+      <h1 class="mt-4 text-2xl font-semibold text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+        No themes match that search
       </h1>
-      <p class="mt-6 text-lg leading-7 text-zinc-600 dark:text-zinc-300">
-        Sorry, we couldn't find the theme you're looking for. Maybe... you could create it?
+      <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
+        Try another name or keyword, or create a theme and share it with the community
       </p>
       <a
         href="https://docs.betterseqta.org/theme-creation/"
-        class="mt-4 cursor-pointer rounded-md bg-zinc-500/10 p-2 px-3 transition hover:scale-105 dark:text-white"
+        class="mt-4 inline-block cursor-pointer rounded-lg bg-zinc-200/80 px-4 py-2 text-sm font-medium text-zinc-900 transition-all duration-200 hover:scale-[1.02] dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
       >
-        Show me how!
+        Theme creation guide
       </a>
     </div>
   {/if}

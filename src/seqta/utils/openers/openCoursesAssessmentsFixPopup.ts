@@ -102,7 +102,7 @@ function injectCoursesFixPopupStyles() {
     #whatsnewbk.bsplus-courses-fix-overlay .bsplus-courses-fix-header h1 {
       margin: 0 !important;
       font-size: 1.75rem !important;
-      font-weight: 700 !important;
+      font-weight: 500 !important;
       line-height: 1.15 !important;
       color: inherit !important;
     }
@@ -135,7 +135,7 @@ function injectCoursesFixPopupStyles() {
     }
 
     #whatsnewbk.bsplus-courses-fix-overlay .bsplus-courses-fix-body strong {
-      font-weight: 700 !important;
+      font-weight: 500 !important;
     }
 
     #whatsnewbk.bsplus-courses-fix-overlay .bsplus-courses-fix-actions {

@@ -184,7 +184,7 @@
   {/if}
 
   {#if !(imageBackgrounds.length === 0 && isEditMode)}
-    <h2 class="pb-2 text-lg font-bold">Background Images</h2>
+    <h2 class="pb-2 text-lg font-medium">Background images</h2>
     <div class="flex flex-wrap gap-4 mb-4">
       {#if !isEditMode}
         <BackgroundUploader onFileChange={handleFileChange} />
@@ -206,7 +206,7 @@
   {/if}
 
   {#if !(videoBackgrounds.length === 0 && isEditMode)}
-    <h2 class="py-2 text-lg font-bold">Background Videos</h2>
+    <h2 class="py-2 text-lg font-medium">Background videos</h2>
     <div class="flex flex-wrap gap-4 mb-4">
       {#if !isEditMode}
         <BackgroundUploader onFileChange={handleFileChange} />

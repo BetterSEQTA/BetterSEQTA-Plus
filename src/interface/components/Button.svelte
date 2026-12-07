@@ -16,11 +16,11 @@
   } = $props();
 
   const variants = {
-    primary: "bg-zinc-100 text-zinc-900 border-transparent enabled:hover:bg-white",
+    primary:
+      "border-transparent bg-zinc-900 text-white enabled:hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900",
     secondary:
-      "dark:bg-[#38373D]/50 bg-[#DDDDDD]/50 border-[#DDDDDD]/30 dark:border-[#38373D]/30 dark:text-white enabled:hover:brightness-125",
-    ghost:
-      "bg-transparent border-transparent dark:text-white enabled:hover:bg-zinc-200/60 dark:enabled:hover:bg-zinc-700/50",
+      "border-zinc-200/80 bg-zinc-100 text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-800 dark:text-zinc-100",
+    ghost: "border-transparent bg-transparent",
   };
 </script>
 
@@ -28,7 +28,7 @@
   type="button"
   onclick={onClick}
   {disabled}
-  class="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 text-[0.75rem] shadow-2xl border rounded-lg transition enabled:active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50 {variants[
+  class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-medium transition enabled:active:scale-[0.96] disabled:opacity-50 {variants[
     variant
   ]} {className}"
 >

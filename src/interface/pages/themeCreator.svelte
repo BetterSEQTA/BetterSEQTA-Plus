@@ -359,7 +359,7 @@
         class="flex justify-between pr-4 {item.direction === 'vertical' ? 'cursor-pointer w-full select-none' : ''}">
 
         <div>
-          <h2 class="text-sm font-bold">{item.title}</h2>
+          <h2 class="text-sm font-medium">{item.title}</h2>
           <p class="text-xs">{item.description}</p>
         </div>
 
@@ -483,7 +483,7 @@
     <div class="absolute inset-0 bg-white z-10000 dark:bg-zinc-900 dark:text-white">
       <div class="sticky top-0 px-2 h-screen">
         <div class="flex justify-between items-center my-4">
-          <h2 class="text-xl font-bold">Custom CSS</h2>
+          <h2 class="text-xl font-medium">Custom CSS</h2>
           <button onclick={toggleCodeEditorFullscreen} class="pr-14 text-xl font-IconFamily">{'\uec06'}</button>
         </div>
         <CodeEditor
@@ -497,21 +497,19 @@
   <div class="relative flex min-h-full w-full flex-col bg-zinc-100 p-2 text-zinc-900 dark:bg-zinc-800 dark:text-white">
 
     <div class="mb-2 flex items-start justify-between gap-2">
-      <h1 class="text-xl font-semibold">Theme Creator</h1>
+      <h1 class="text-xl font-medium">Theme creator</h1>
       <button
         type="button"
-        class="rounded-lg p-2 text-zinc-500 transition hover:bg-zinc-200 dark:hover:bg-zinc-700"
+        class="rounded-lg p-2 text-zinc-500 transition-colors duration-200 hover:bg-zinc-200 dark:hover:bg-zinc-700"
         aria-label="Close theme creator"
         onclick={() => void closeThemeCreator()}
       >
-        ✕
+        <span class="font-IconFamily text-xl" aria-hidden="true">{'\uec06'}</span>
       </button>
     </div>
     <a href='https://docs.betterseqta.org/theme-creation/' target='_blank' rel='noopener noreferrer' class='text-sm font-light text-zinc-500 dark:text-zinc-400'>
       <span class='pr-0.5 no-underline font-IconFamily'>{'\ueb44'}</span>
-      <span class='underline'>
-        Need help? Check out the docs!
-      </span>
+      <span class="underline">Theme creation docs</span>
     </a>
 
     <Divider />
@@ -521,7 +519,7 @@
       <input
         id='themeName'
         type='text'
-        placeholder='What is your theme called?'
+        placeholder="Theme name"
         bind:value={theme.name}
         class='p-2 mb-4 w-full rounded-lg border-0 transition dark:placeholder-zinc-300 bg-zinc-200 dark:bg-zinc-700 focus:bg-zinc-300/50 dark:focus:bg-zinc-600' />
     </div>
@@ -530,7 +528,7 @@
       <div class='pb-2 text-sm'>Description <span class='italic font-light opacity-80'>(optional)</span></div>
       <textarea
         id='themeDescription'
-        placeholder="Don't worry, this one's optional!"
+        placeholder="Short description"
         bind:value={theme.description}
         class='p-2 w-full rounded-lg border-0 transition dark:placeholder-zinc-300 bg-zinc-200 dark:bg-zinc-700 focus:outline-hidden focus:ring-1 focus:ring-zinc-100 dark:focus:ring-zinc-700 focus:bg-zinc-300/50 dark:focus:bg-zinc-600'></textarea>
     </div>
@@ -538,7 +536,7 @@
     <Divider />
 
     <div class="py-3">
-      <h2 class="text-sm font-bold">Accent colour</h2>
+      <h2 class="text-sm font-medium">Accent colour</h2>
       <p class="text-xs text-zinc-600 dark:text-zinc-400">Default accent and gradient start colour.</p>
       <div class="mt-2">
         <ColourPicker
@@ -556,7 +554,7 @@
     <Divider />
 
     <div class="py-3">
-      <h2 class="text-sm font-bold">Interface font</h2>
+      <h2 class="text-sm font-medium">Interface font</h2>
       <select
         class="mt-2 w-full rounded-lg border-0 bg-zinc-200 p-2 text-sm dark:bg-zinc-700"
         value={creatorMeta.fontId}
@@ -572,7 +570,7 @@
 
     <div class="py-3 space-y-3">
       <div>
-        <h2 class="text-sm font-bold">Images &amp; page background</h2>
+        <h2 class="text-sm font-medium">Images &amp; page background</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-400">
           Upload images, then choose how each one is used. Set one as the live SEQTA page background to preview it on the main page.
         </p>
@@ -658,7 +656,7 @@
     <Divider />
 
     <div class="py-3">
-      <h2 class="text-sm font-bold">Adaptive CSS variables</h2>
+      <h2 class="text-sm font-medium">Adaptive CSS variables</h2>
       <p class="text-xs text-zinc-600 dark:text-zinc-400">
         One per line, each must start with <code class="text-xs">--</code>. These receive the same colour as the adaptive accent when &quot;Adaptive theme colour&quot; is enabled in general settings. Use them in Custom CSS, e.g. <code class="text-xs">border-color: var(--my-accent);</code>
       </p>

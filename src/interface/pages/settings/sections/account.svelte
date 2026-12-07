@@ -22,12 +22,12 @@
   });
 
   const founderBadgeSetting = {
-    title: "Titlebar Cloud badges",
+    title: "Titlebar cloud badges",
     description: "Show your Cloud badges in the SEQTA titlebar",
   } as const;
 
   const showCloudCardHeader = $derived(
-    matchesSearch(searchQuery, "BetterSEQTA Cloud", "Account & sync"),
+    matchesSearch(searchQuery, "BetterSEQTA cloud", "Account & sync"),
   );
 
   const showFounderBadgeSetting = $derived(
@@ -44,10 +44,10 @@
   const showCloudAccountCard = $derived(showCloudCardHeader || showFounderBadgeSetting);
 </script>
 
-{#if matchesSearch(searchQuery, "Connect Mobile App", "Link your SEQTA session to DesQTA — the modern desktop and mobile app for SEQTA Learn")}
+{#if matchesSearch(searchQuery, "Connect mobile app", "Link your SEQTA session to DesQTA — the modern desktop and mobile app for SEQTA Learn")}
   <SettingsCard>
     <SettingRow
-      title="Connect Mobile App"
+      title="Connect mobile app"
       description="Link your SEQTA session to DesQTA — the modern desktop and mobile app for SEQTA Learn"
       id={0}
       Component={toMountableComponent(ConnectMobileApp)}
@@ -62,7 +62,7 @@
     {#if showCloudCardHeader}
       <div class="flex justify-between items-center px-4 py-3">
         <div class="pr-4">
-          <h2 class="text-sm font-bold">BetterSEQTA Cloud</h2>
+          <h2 class="text-sm font-medium">BetterSEQTA cloud</h2>
           <p class="text-xs text-zinc-600 dark:text-zinc-300">Account & sync</p>
         </div>
         <div>

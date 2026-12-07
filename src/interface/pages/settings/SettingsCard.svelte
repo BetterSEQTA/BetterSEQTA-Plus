@@ -6,7 +6,7 @@
 
 <div class="border-none">
   <div
-    class="p-1 my-1 from-white to-zinc-100 bg-linear-to-br rounded-xl border shadow-xs border-zinc-200/50 dark:border-zinc-700/40 dark:to-zinc-900/50 dark:from-zinc-900/40 {className}"
+    class="my-1 rounded-xl border border-zinc-200/80 bg-white p-1 shadow-sm dark:border-zinc-700/60 dark:bg-zinc-900/40 {className}"
   >
     {@render children()}
   </div>

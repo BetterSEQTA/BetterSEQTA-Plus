@@ -93,7 +93,7 @@
           : ''}"
       >
         <div class="pr-4">
-          <h2 class="flex gap-2 items-center text-sm font-bold">
+          <h2 class="flex gap-2 items-center text-sm font-medium">
             Enable {plugin.name}
             {#if plugin.beta}
               <span
@@ -133,7 +133,7 @@
         {#if key !== "enabled" && !(key === "useCloudPfp" && !cloudState.isLoggedIn)}
           <div class="flex justify-between items-center px-4 py-3">
             <div class="pr-4">
-              <h2 class="text-sm font-bold">{setting.title || key}</h2>
+              <h2 class="text-sm font-medium">{setting.title || key}</h2>
               <p class="text-xs text-zinc-600 dark:text-zinc-300">{setting.description || ""}</p>
             </div>
             <div>

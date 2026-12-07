@@ -12,5 +12,5 @@
     600 0.8125rem/1.25 system-ui,
     sans-serif;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
 }

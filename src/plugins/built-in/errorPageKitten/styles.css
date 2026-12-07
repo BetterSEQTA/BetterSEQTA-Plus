@@ -24,28 +24,16 @@ html.bsplus-kitten-404 .bsplus-kitten-404 {
   margin: 64px auto;
   background: #222;
   border-radius: 4px;
-  box-shadow:
-    -1px -1px rgba(0, 0, 0, 0.5),
-    1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   padding: 0 0 8px;
   text-align: center;
 }
 
 html.bsplus-kitten-404 .bsplus-kitten-404 > h1 {
   background: #612;
-  background-image:
-    repeating-linear-gradient(
-      135deg,
-      rgba(0, 0, 0, 0),
-      rgba(0, 0, 0, 0) 8px,
-      rgba(0, 0, 0, 0.05) 8px,
-      rgba(0, 0, 0, 0.05) 16px
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1));
   color: #fff;
   padding: 8px;
   border-radius: 4px 4px 0 0;
-  text-shadow: 0 1px rgba(0, 0, 0, 0.5);
   font-size: 150%;
   font-weight: normal;
   margin: 0 0 16px;
@@ -54,7 +42,6 @@ html.bsplus-kitten-404 .bsplus-kitten-404 > h1 {
 html.bsplus-kitten-404 .bsplus-kitten-404 > p {
   padding: 8px;
   margin: 0;
-  text-shadow: 0 1px rgba(0, 0, 0, 0.5);
   font-style: italic;
 }
 
@@ -87,7 +74,7 @@ html.bsplus-kitten-404 .bsplus-kitten-404 > .kitten > .attrib > a {
 html.bsplus-kitten-404 .bsplus-kitten-404 > .kitten > img {
   display: inline-block;
   border-radius: 4px;
-  box-shadow: 0 0 4px #000;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 html.bsplus-kitten-404 .bsplus-kitten-404 > a {
@@ -101,5 +88,5 @@ html.bsplus-kitten-404 .bsplus-kitten-404 > a {
   text-decoration: none;
   font-size: 80%;
   border-radius: 4px;
-  box-shadow: inset 1px 1px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }

@@ -50,11 +50,11 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     bind:this={modalElement}
-    class="p-4 mx-4 w-full max-w-md bg-white rounded-2xl shadow-2xl dark:bg-zinc-800"
+    class="p-4 mx-4 w-full max-w-md bg-white rounded-2xl shadow-lg dark:bg-zinc-800"
     onclick={(e) => e.stopPropagation()}
     onkeydown={(e) => e.stopPropagation()}
   >
-    <h2 class="mb-3 text-xl font-bold text-gray-900 dark:text-white">
+    <h2 class="mb-3 text-xl font-medium text-gray-900 dark:text-white">
       {title}
     </h2>
 

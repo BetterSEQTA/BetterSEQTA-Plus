@@ -104,7 +104,7 @@
 .bsplus-font-picker-title {
   margin: 0;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-analytics-text);
 }
 
@@ -256,7 +256,7 @@
 
 .bsplus-font-picker-root .bsplus-font-picker-option-name {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-analytics-text);
   text-align: left;
   min-width: 0;

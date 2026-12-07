@@ -24,10 +24,10 @@
   onclick={onclick}
 >
   <div class="flex items-center w-full">
-    <div class="flex-none scale-90 w-8 h-8 text-xl font-IconFamily flex items-center justify-center text-white {item.metadata?.type === 'assessments' ? 'bg-linear-to-br from-[#fa915d] to-[#dc6c2f] rounded-md' : 'bg-linear-to-br from-[#4FBBFE] to-[#2090F3] rounded-md'} {item.metadata.isActive ? 'opacity-100' : 'opacity-80'}">
+    <div class="search-result-icon {item.metadata.isActive ? 'opacity-100' : 'opacity-80'}">
       {item.metadata?.type === 'assessments' ? '\ueac3' : '\ueb4d'}
     </div>
-    <span class="ml-4 text-lg truncate {item.metadata.isActive ? 'opacity-100' : 'opacity-70'}">
+    <span class="ml-3 truncate text-sm {item.metadata.isActive ? 'opacity-100' : 'opacity-70'}">
       <HighlightedText text={item.text} term={searchTerm} matches={matches} />
     </span>
     <span class="flex-none ml-auto text-xs text-zinc-500 dark:text-zinc-400 {item.metadata.isActive ? 'opacity-100' : 'opacity-70'}">

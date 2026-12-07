@@ -21,9 +21,9 @@
 </script>
 
 <div
-  class="flex w-14 p-1 cursor-pointer transition-all duration-150 rounded-full bg-linear-to-tr select-none shadow-2xl ring-[1px] ring-[#DDDDDD]/30 dark:ring-[#38373D]/30 {checked
-    ? 'to-[#30D259]/80 from-[#30D259] dark:from-[#30D259]/40 dark:to-[#30D259]'
-    : 'dark:from-[#38373D]/50 dark:to-[#38373D] to-[#DDDDDD]/50 from-[#DDDDDD]'}"
+  class="flex w-14 cursor-pointer select-none rounded-full border p-1 transition-colors duration-200 {checked
+    ? 'border-emerald-600 bg-emerald-600'
+    : 'border-zinc-200 bg-zinc-200 dark:border-zinc-600 dark:bg-zinc-700'}"
   onclick={() => onChange(!checked)}
   onkeydown={(e) => e.key === "Enter" && onChange(!checked)}
   role="switch"
@@ -31,7 +31,7 @@
   tabindex="0"
 >
   <div
-    class="w-6 h-6 bg-white dark:bg-[#FEFEFE] rounded-full drop-shadow-md transition-transform duration-200"
+    class="h-6 w-6 rounded-full bg-white shadow-sm transition-transform duration-200 dark:bg-zinc-50"
     style={`transform: translateX(${knobX}px); transition-duration: ${motionReady && fullMotionEffectsEnabled() ? 200 : 0}ms`}
   ></div>
 </div>

@@ -14,7 +14,7 @@
 
 <div class="relative w-16 h-16 overflow-hidden transition rounded-xl bg-zinc-100 dark:bg-zinc-900">
   <div
-    class="flex items-center justify-center w-full h-full text-3xl font-bold text-gray-400 transition font-IconFamily hover:text-gray-500 pointer-events-none"
+    class="pointer-events-none flex h-full w-full items-center justify-center font-IconFamily text-2xl font-medium text-zinc-400 transition-colors duration-200 hover:text-zinc-500"
   >
     <!-- Plus icon -->
     

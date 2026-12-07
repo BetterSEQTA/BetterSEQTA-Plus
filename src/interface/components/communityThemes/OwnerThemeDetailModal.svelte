@@ -1,5 +1,6 @@
 <script lang="ts">
   import SkeletonLoader from "@/interface/components/SkeletonLoader.svelte";
+  import PlainCloseButton from "@/interface/components/PlainCloseButton.svelte";
   import ModalFrame from "./ModalFrame.svelte";
   import type { CommunityThemesState } from "@/interface/hooks/communityThemesState.svelte";
   import {
@@ -23,28 +24,21 @@
   {#if theme}
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-bold">{theme.name}</h2>
+        <h2 class="text-2xl font-medium">{theme.name}</h2>
         <span
-          class="mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold {statusBadgeClass(theme.status)}"
+          class="mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-medium {statusBadgeClass(theme.status)}"
         >
           {formatCustomThemeStatus(theme.status)}
         </span>
       </div>
-      <button
-        type="button"
-        class="rounded-lg p-2 hover:bg-zinc-100 dark:hover:bg-zinc-700"
-        aria-label="Close"
-        onclick={() => communityState.closeDetail()}
-      >
-        ✕
-      </button>
+      <PlainCloseButton onclick={() => communityState.closeDetail()} />
     </div>
 
     {#if theme.status === "rejected" && theme.rejection_reason}
       <div
         class="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100"
       >
-        <p class="font-semibold">Rejection reason</p>
+        <p class="font-medium">Rejection reason</p>
         <p class="mt-1 whitespace-pre-wrap">{theme.rejection_reason}</p>
       </div>
     {/if}
@@ -77,7 +71,7 @@
 
       {#if communityState.detailFiles.length > 0}
         <div class="mt-4">
-          <h3 class="text-sm font-semibold">Files</h3>
+          <h3 class="text-sm font-medium">Files</h3>
           <ul class="mt-2 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
             {#each communityState.detailFiles as file (file.id)}
               <li>{file.file_path} ({file.file_size.toLocaleString()} bytes)</li>
@@ -88,7 +82,7 @@
 
       {#if canEditCustomTheme(theme)}
         <div class="mt-6 space-y-3 border-t border-zinc-200 pt-4 dark:border-zinc-700">
-          <h3 class="font-semibold">Edit metadata</h3>
+          <h3 class="font-medium">Edit metadata</h3>
           <input
             class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-600 dark:bg-zinc-900"
             bind:value={communityState.editName}
@@ -115,7 +109,7 @@
             Save metadata
           </button>
 
-          <h3 class="pt-2 font-semibold">Replace files</h3>
+          <h3 class="pt-2 font-medium">Replace files</h3>
           <p class="text-sm text-zinc-500">Uploading new files resets review to pending.</p>
           <input
             type="file"

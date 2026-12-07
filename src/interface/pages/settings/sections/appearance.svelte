@@ -21,9 +21,9 @@
   const isEngage = isSeqtaEngageExperience();
 </script>
 
-{#if matchesSearch(searchQuery, "Custom Theme Colour", "Interface Font", "Theme of the Month", "Customise the overall theme colour of SEQTA Learn", "Choose the typeface used across SEQTA Learn", "Show the monthly featured theme popup when a new entry is available")}
+{#if matchesSearch(searchQuery, "Custom theme colour", "Interface font", "Theme of the month", "Customise the overall theme colour of SEQTA Learn", "Choose the typeface used across SEQTA Learn", "Show the monthly featured theme popup when a new entry is available")}
   <SettingsCard class="divide-y divide-zinc-200/60 dark:divide-zinc-700/40">
-    {#each [{ title: "Custom Theme Colour", description: "Customise the overall theme colour of SEQTA Learn", id: 4, Component: PickerSwatch, props: { onClick: showColourPicker } }, { title: "Interface Font", description: "Choose the typeface used across SEQTA Learn", id: 16, Component: Button, props: { onClick: showFontPicker, text: "Change" } }, { title: "Theme of the Month", description: "Show the monthly featured theme popup when a new entry is available", id: 15, Component: Switch, props: { state: !($settingsState.themeOfTheMonthDisabled ?? false), onChange: (isOn: boolean) => (settingsState.themeOfTheMonthDisabled = !isOn) } }] as unknown as SettingsList[] as option (option.id)}
+    {#each [{ title: "Custom theme colour", description: "Customise the overall theme colour of SEQTA Learn", id: 4, Component: PickerSwatch, props: { onClick: showColourPicker } }, { title: "Interface font", description: "Choose the typeface used across SEQTA Learn", id: 16, Component: Button, props: { onClick: showFontPicker, text: "Change" } }, { title: "Theme of the month", description: "Show the monthly featured theme popup when a new entry is available", id: 15, Component: Switch, props: { state: !($settingsState.themeOfTheMonthDisabled ?? false), onChange: (isOn: boolean) => (settingsState.themeOfTheMonthDisabled = !isOn) } }] as unknown as SettingsList[] as option (option.id)}
       <SettingRow {...option} {searchQuery} />
     {/each}
   </SettingsCard>
@@ -33,11 +33,11 @@
   <SidebarAppearance {searchQuery} />
 {/if}
 
-{#if matchesSearch(searchQuery, "Adaptive Theme Colour", "Soft Gradient", "Smooth Colour Transition")}
+{#if matchesSearch(searchQuery, "Adaptive theme colour", "Soft gradient", "Smooth colour transition")}
   <SettingsCard>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Adaptive Theme Colour</h2>
+        <h2 class="text-sm font-medium">Adaptive theme colour</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Change the theme colour based on the current class (e.g. when viewing a course or
           assessments page)
@@ -55,7 +55,7 @@
         class="flex justify-between items-center px-4 py-3 pl-6 border-t border-zinc-100 dark:border-zinc-700/50"
       >
         <div class="pr-4">
-          <h2 class="text-sm font-bold">Soft Gradient</h2>
+          <h2 class="text-sm font-medium">Soft gradient</h2>
           <p class="text-xs text-zinc-600 dark:text-zinc-300">
             Use a soft gradient instead of a solid colour when viewing a class
           </p>
@@ -71,7 +71,7 @@
         class="flex justify-between items-center px-4 py-3 pl-6 border-t border-zinc-100 dark:border-zinc-700/50"
       >
         <div class="pr-4">
-          <h2 class="text-sm font-bold">Smooth Colour Transition</h2>
+          <h2 class="text-sm font-medium">Smooth colour transition</h2>
           <p class="text-xs text-zinc-600 dark:text-zinc-300">
             Ease between class/subject colours when navigating instead of switching instantly
           </p>

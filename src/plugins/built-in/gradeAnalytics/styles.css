@@ -27,8 +27,8 @@
     var(--theme-offset-bg, var(--background-secondary, #e2e8f0)) 78%,
     transparent
   );
-  --bsplus-analytics-shadow: 0 5px 16px 6px rgba(0, 0, 0, 0.12);
-  --bsplus-analytics-shadow-hover: 0 8px 24px 8px rgba(0, 0, 0, 0.16);
+  --bsplus-analytics-shadow: 0 1px 2px color-mix(in srgb, var(--bsplus-analytics-text) 6%, transparent);
+  --bsplus-analytics-shadow-hover: 0 2px 6px color-mix(in srgb, var(--bsplus-analytics-text) 8%, transparent);
   /* Set on host via ui.ts from --better-main / user selectedColor */
   --bsplus-analytics-accent: var(--better-main, #007bff);
   --bsplus-analytics-accent-text: color-mix(
@@ -38,6 +38,7 @@
   );
   --bsplus-analytics-chart-height: 300px;
   --bsplus-analytics-stack-gap: 0.625rem;
+  --bsplus-analytics-forecast: color-mix(in srgb, var(--bsplus-analytics-accent) 72%, var(--bsplus-analytics-muted));
   /* Form controls — aligned with global SEQTA select styling */
   --bsplus-analytics-control-bg: color-mix(
     in srgb,
@@ -78,8 +79,8 @@
 
 .bsplus-analytics-mount.dark,
 .bsplus-analytics-root.dark {
-  --bsplus-analytics-shadow: 0 5px 20px 6px rgba(0, 0, 0, 0.45);
-  --bsplus-analytics-shadow-hover: 0 10px 28px 10px rgba(0, 0, 0, 0.55);
+  --bsplus-analytics-shadow: 0 1px 3px color-mix(in srgb, #000 28%, transparent);
+  --bsplus-analytics-shadow-hover: 0 2px 8px color-mix(in srgb, #000 34%, transparent);
 }
 
 @media (max-width: 768px) {
@@ -144,7 +145,7 @@
 .bsplus-analytics-sidebar-head h1 {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--bsplus-analytics-text);
@@ -245,15 +246,12 @@
 .bsplus-analytics-btn-primary {
   background: var(--bsplus-theme-btn-primary-bg, var(--bsplus-analytics-accent));
   color: var(--bsplus-theme-btn-primary-color, var(--text-color));
-  box-shadow: var(
-    --bsplus-theme-btn-primary-shadow,
-    0 2px 8px color-mix(in srgb, var(--bsplus-analytics-accent) 40%, transparent)
-  );
+  box-shadow: var(--bsplus-theme-btn-primary-shadow, none);
 }
 
 .bsplus-analytics-btn-primary:hover:not(:disabled) {
-  transform: scale(1.03);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--bsplus-analytics-accent) 45%, transparent);
+  transform: scale(1.02);
+  filter: brightness(1.03);
 }
 
 .bsplus-analytics-btn-primary:active:not(:disabled) {
@@ -314,7 +312,7 @@
 .bsplus-analytics-filters-title {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-analytics-text);
 }
 
@@ -386,7 +384,7 @@
   padding-bottom: 0.4rem;
   background-color: var(--bsplus-analytics-control-bg-elevated);
   border-color: var(--bsplus-analytics-control-border-strong);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--bsplus-analytics-text) 10%, transparent);
+  box-shadow: none;
 }
 
 .bsplus-analytics-filters .bsplus-analytics-input {
@@ -399,7 +397,7 @@
   padding-right: 0;
   background-color: var(--bsplus-analytics-control-bg-elevated);
   border-color: var(--bsplus-analytics-control-border-strong);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--bsplus-analytics-text) 10%, transparent);
+  box-shadow: none;
 }
 
 .bsplus-analytics-filters .bsplus-grade-range-slider {
@@ -409,7 +407,7 @@
 .bsplus-analytics-filters .bsplus-analytics-range-value {
   background-color: var(--bsplus-analytics-control-bg-elevated);
   border-color: var(--bsplus-analytics-control-border-strong);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--bsplus-analytics-text) 10%, transparent);
+  box-shadow: none;
 }
 
 @media (min-width: 900px) {
@@ -472,7 +470,7 @@
 
 .bsplus-analytics-stat-value {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   color: var(--bsplus-analytics-text);
@@ -493,10 +491,10 @@
 }
 
 .bsplus-analytics-field-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--bsplus-analytics-muted);
 }
 
@@ -599,7 +597,7 @@
     box-shadow 0.2s ease,
     background-color 0.2s ease,
     transform 0.2s var(--bsplus-analytics-ease);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--bsplus-analytics-text) 8%, transparent);
+  box-shadow: none;
 }
 
 .bsplus-analytics-card .bsplus-analytics-select,
@@ -705,7 +703,7 @@
     box-shadow 0.2s ease,
     background-color 0.2s ease,
     transform 0.2s var(--bsplus-analytics-ease);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--bsplus-analytics-text) 8%, transparent);
+  box-shadow: none;
 }
 
 .bsplus-analytics-range-value:hover {
@@ -764,10 +762,9 @@
   border: 2px solid var(--bsplus-analytics-control-border);
   border-radius: var(--bsplus-analytics-radius-sm);
   cursor: pointer;
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--bsplus-analytics-text) 8%, transparent);
+  box-shadow: none;
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
     background-color 0.2s ease,
     transform 0.2s var(--bsplus-analytics-ease);
 }
@@ -1020,9 +1017,7 @@
   border: 1px solid var(--bsplus-analytics-border, rgba(127, 127, 127, 0.28));
   background: var(--bsplus-analytics-panel, var(--background-primary, #1a1a1a));
   color: inherit;
-  box-shadow:
-    0 24px 48px rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  box-shadow: var(--bsplus-analytics-shadow-hover);
   overflow: hidden;
 }
 
@@ -1038,7 +1033,7 @@
 .bsplus-analytics-class-groups-dialog-title {
   margin: 0;
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.25;
 }
 
@@ -1157,7 +1152,7 @@
   border: 2px solid var(--bsplus-analytics-accent, var(--better-main, #007bff));
   border-radius: 0.3rem;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   color: #fff;
   flex-shrink: 0;
@@ -1188,7 +1183,7 @@
 .bsplus-analytics-class-groups-year {
   flex: 0 0 auto;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.02em;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
@@ -1233,19 +1228,12 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius));
+  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius-sm));
   background: var(--bsplus-theme-card-bg, var(--bsplus-analytics-surface));
   border: var(--bsplus-theme-card-border, 1px solid var(--bsplus-analytics-border));
   box-shadow: var(--bsplus-theme-card-shadow, var(--bsplus-analytics-shadow));
-  backdrop-filter: var(--bsplus-theme-card-blur, none);
+  backdrop-filter: none;
   overflow: hidden;
-  transition:
-    transform 0.3s var(--bsplus-analytics-ease),
-    box-shadow 0.3s var(--bsplus-analytics-ease);
-}
-
-.bsplus-analytics-card:hover {
-  box-shadow: var(--bsplus-theme-card-shadow-hover, var(--bsplus-analytics-shadow-hover));
 }
 
 .bsplus-analytics-card-header {
@@ -1303,8 +1291,8 @@
 
 .bsplus-analytics-root [data-slot="chart"] .bsplus-analytics-forecast-line {
   stroke: var(--bsplus-analytics-forecast, var(--bsplus-analytics-accent)) !important;
-  stroke-dasharray: 7 5 !important;
-  stroke-width: 2.5px;
+  stroke-dasharray: 6 4 !important;
+  stroke-width: 1.75px;
   fill: none !important;
 }
 
@@ -1344,7 +1332,7 @@
 .bsplus-analytics-card-title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-analytics-text);
 }
 
@@ -1443,10 +1431,10 @@
 
 .bsplus-analytics-root .bsplus-chart-surface-bar .lc-axis-label {
   fill: var(--bsplus-analytics-muted) !important;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .bsplus-analytics-root [data-slot="chart"] svg {
@@ -1518,23 +1506,23 @@
   border-radius: 3px;
 }
 
-.bsplus-analytics-trend-up {
-  color: #16a34a;
-  font-weight: 600;
+.bsplus-analytics-trend-up,
+.bsplus-analytics-trend-down {
+  color: var(--bsplus-analytics-text);
+  font-weight: 500;
 }
 
 .bsplus-analytics-trend-down {
-  color: #dc2626;
-  font-weight: 600;
+  color: var(--bsplus-analytics-muted);
 }
 
 /* ─── Table ─── */
 .bsplus-analytics-table-wrap {
-  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius));
+  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius-sm));
   background: var(--bsplus-theme-card-bg, var(--bsplus-analytics-surface));
   border: var(--bsplus-theme-card-border, 1px solid var(--bsplus-analytics-border));
   box-shadow: var(--bsplus-theme-card-shadow, var(--bsplus-analytics-shadow));
-  backdrop-filter: var(--bsplus-theme-card-blur, none);
+  backdrop-filter: none;
   overflow: hidden;
 }
 
@@ -1546,7 +1534,7 @@
 .bsplus-analytics-table-header h2 {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .bsplus-analytics-table-scroll {
@@ -1612,7 +1600,7 @@
   display: inline-flex;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.75rem;
   background: var(
     --bsplus-analytics-accent-subtle,
@@ -1691,11 +1679,11 @@
   gap: 1rem;
   padding: 3rem 2rem;
   text-align: center;
-  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius));
+  border-radius: var(--bsplus-theme-card-radius, var(--bsplus-analytics-radius-sm));
   background: var(--bsplus-theme-card-bg, var(--bsplus-analytics-surface));
   border: var(--bsplus-theme-card-border, 1px solid var(--bsplus-analytics-border));
   box-shadow: var(--bsplus-theme-card-shadow, var(--bsplus-analytics-shadow));
-  backdrop-filter: var(--bsplus-theme-card-blur, none);
+  backdrop-filter: none;
 }
 
 .bsplus-analytics-empty h2 {
@@ -1717,6 +1705,34 @@
 
 .bsplus-analytics-root .accent-ring {
   --tw-ring-color: var(--bsplus-analytics-accent);
+}
+
+.bsplus-analytics-root .bsplus-analytics-chart-tooltip {
+  min-width: 9rem;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--bsplus-analytics-radius-sm);
+  border: 1px solid var(--bsplus-analytics-border);
+  background: var(--bsplus-analytics-surface);
+  color: var(--bsplus-analytics-text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  box-shadow: var(--bsplus-analytics-shadow-hover);
+}
+
+.bsplus-analytics-root .bsplus-analytics-chart-tooltip-series {
+  color: var(--bsplus-analytics-muted);
+}
+
+.bsplus-analytics-root .bsplus-analytics-chart-tooltip-label,
+.bsplus-analytics-root .bsplus-analytics-chart-tooltip-value {
+  font-weight: 500;
+  color: var(--bsplus-analytics-text);
+}
+
+.bsplus-analytics-root .bsplus-analytics-chart-tooltip-value {
+  font-variant-numeric: tabular-nums;
 }
 
 .bsplus-analytics-sr-only {

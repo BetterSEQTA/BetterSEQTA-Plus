@@ -29,11 +29,7 @@
 
 .bsplus-tc-cloud {
   border-color: color-mix(in srgb, var(--tc-accent) 35%, transparent);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--tc-accent) 14%, transparent),
-    color-mix(in srgb, var(--tc-accent) 5%, transparent)
-  );
+  background: color-mix(in srgb, var(--tc-accent) 10%, transparent);
 }
 
 .bsplus-tc-cloud h2 {
@@ -78,7 +74,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.03em;
   color: color-mix(in srgb, var(--tc-accent) 70%, currentColor);
   background: color-mix(in srgb, var(--tc-accent) 22%, transparent);

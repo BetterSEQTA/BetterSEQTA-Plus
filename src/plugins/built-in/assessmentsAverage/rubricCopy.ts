@@ -218,7 +218,7 @@ function rubricPasteCellContent(text: string): string {
 function rubricToHtmlTable(table: RubricTableData): string {
   const baseFont = rubricPasteFontStyle();
   const cellStyle = `border:1px solid #000000;border-collapse:collapse;padding:4px;vertical-align:top;${baseFont}`;
-  const headerStyle = `${cellStyle}background:#f3f4f6;font-weight:700;`;
+  const headerStyle = `${cellStyle}background:#f3f4f6;font-weight:500;`;
   const selectedStyle = `${cellStyle}background:#dbeafe;font-weight:600;`;
 
   const headerRow = table.header

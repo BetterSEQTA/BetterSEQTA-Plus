@@ -43,11 +43,11 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     bind:this={modalElement}
-    class="p-4 mx-4 w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl dark:bg-zinc-800 dark:text-white"
+    class="p-4 mx-4 w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-lg dark:bg-zinc-800 dark:text-white"
     onclick={(e) => e.stopPropagation()}
     onkeydown={(e) => e.stopPropagation()}
   >
-    <h2 class="mb-3 text-xl font-bold text-zinc-900 dark:text-white">Sign in to favorite themes</h2>
+    <h2 class="mb-3 text-xl font-medium text-zinc-900 dark:text-white">Sign in to favorite themes</h2>
 
     <p class="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
       Sign in to the Theme Store to save favorites across devices, or create an account to get

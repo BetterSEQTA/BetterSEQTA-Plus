@@ -103,12 +103,12 @@
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
-      class="cloud-dropdown absolute right-0 top-full mt-2 w-80 rounded-xl border border-zinc-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-xl z-100 overflow-hidden"
+      class="cloud-dropdown absolute right-0 top-full z-100 mt-2 w-80 overflow-hidden rounded-xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-700/60 dark:bg-zinc-800"
       class:cloud-dropdown--motion={$settingsState.animations}
       onclick={(e) => e.stopPropagation()}
     >
       <div class="p-4 border-b border-zinc-200 dark:border-zinc-600">
-        <h3 class="text-xl font-bold text-zinc-900 dark:text-white">BetterSEQTA Cloud</h3>
+        <h3 class="text-xl font-semibold text-zinc-900 dark:text-white">BetterSEQTA Cloud</h3>
         <p class="text-base text-zinc-500 dark:text-zinc-400">Sync favorites across devices</p>
       </div>
       <div class="p-4">

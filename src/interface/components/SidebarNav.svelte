@@ -71,7 +71,7 @@
     <div class="relative flex flex-col gap-1">
       {#if group.label}
         <p
-          class="relative z-10 mb-1.5 px-3 text-sm font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"
+          class="relative z-10 mb-1 px-3 text-xs font-medium tracking-normal text-zinc-500 dark:text-zinc-400"
         >
           {group.label}
         </p>

@@ -27,8 +27,8 @@
       animate(background, { opacity: [0, 1] }, { duration: 0.3, ease: [0.4, 0, 0.2, 1] });
       animate(
         content,
-        { scale: [0.4, 1], opacity: [0, 1] },
-        { type: "spring", stiffness: 400, damping: 30 },
+        { scale: [0.97, 1], opacity: [0, 1] },
+        { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
       );
     }
 
@@ -47,8 +47,8 @@
     if (!background || !content) return;
     animate(
       content,
-      { scale: [1, 0.4], opacity: [1, 0] },
-      { type: "spring", stiffness: 400, damping: 30 },
+      { scale: [1, 0.97], opacity: [1, 0] },
+      { duration: 0.18, ease: [0.4, 0, 1, 1] },
     );
     animate(background, { opacity: [1, 0] }, { ease: [0.4, 0, 0.2, 1] });
     await delay(400);
@@ -98,7 +98,7 @@
     bind:this={content}
     class="p-5 w-[320px] bg-white rounded-xl border shadow-lg cursor-auto dark:bg-zinc-800 border-zinc-100 dark:border-zinc-700"
   >
-    <h3 class="text-lg font-bold text-zinc-900 dark:text-white">BetterSEQTA Cloud</h3>
+    <h3 class="text-lg font-medium text-zinc-900 dark:text-white">BetterSEQTA Cloud</h3>
     <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">Account & sync</p>
 
     <div class="mt-4">

@@ -26,13 +26,13 @@
   }
 </script>
 
-{#if $settingsState.devMode && matchesSearch(searchQuery, "Developer Mode", "Verbose logging", "Delay loading screen", "Sensitive Hider", "Mock Notices", "Show Privacy Notification", "Show Theme of the Month", "Export cloud settings JSON", "API Base URL", "GitHub latest version override")}
+{#if $settingsState.devMode && matchesSearch(searchQuery, "Developer mode", "Verbose logging", "Delay loading screen", "Sensitive hider", "Mock notices", "Show privacy notification", "Show theme of the month", "Export cloud settings JSON", "API base URL", "GitHub latest version override")}
   <div
-    class="flex-col p-1 my-1 bg-linear-to-br from-white rounded-xl border shadow-xs to-zinc-100 border-zinc-200/50 dark:border-zinc-700/40 dark:to-zinc-900/50 dark:from-zinc-900/40"
+    class="my-1 flex-col rounded-xl border border-zinc-200/80 bg-white p-1 shadow-sm dark:border-zinc-700/60 dark:bg-zinc-900/40"
   >
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Developer Mode</h2>
+        <h2 class="text-sm font-medium">Developer mode</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Enables developer mode, allowing you to test new features and changes.
         </p>
@@ -46,7 +46,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Verbose logging</h2>
+        <h2 class="text-sm font-medium">Verbose logging</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Show diagnostic console output (indexer, theme manager, timetable colour patch, etc.)
         </p>
@@ -60,7 +60,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Delay loading screen</h2>
+        <h2 class="text-sm font-medium">Delay loading screen</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Keep the loading overlay visible for 5 extra seconds so you can preview canvas variants.
         </p>
@@ -74,7 +74,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Sensitive Hider</h2>
+        <h2 class="text-sm font-medium">Sensitive hider</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Replace sensitive content with mock data
         </p>
@@ -88,7 +88,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Mock Notices</h2>
+        <h2 class="text-sm font-medium">Mock notices</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Use fake notice data on homepage instead of real data
         </p>
@@ -102,7 +102,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Show Terms of Service</h2>
+        <h2 class="text-sm font-medium">Show terms of service</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Show the terms of service acceptance popup (same as startup queue)
         </p>
@@ -123,7 +123,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Show Theme of the Month</h2>
+        <h2 class="text-sm font-medium">Show theme of the month</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Fetch and show the current month's popup now (ignores dismissed state)
         </p>
@@ -141,7 +141,7 @@
     </div>
     <div class="flex justify-between items-center px-4 py-3">
       <div class="pr-4">
-        <h2 class="text-sm font-bold">Export cloud settings JSON</h2>
+        <h2 class="text-sm font-medium">Export cloud settings JSON</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Download the same payload as cloud sync (OAuth tokens stripped). For debugging and server
           testing.
@@ -153,7 +153,7 @@
     </div>
     <div class="flex flex-col gap-2 px-4 py-3">
       <div>
-        <h2 class="text-sm font-bold">GitHub latest version override</h2>
+        <h2 class="text-sm font-medium">GitHub latest version override</h2>
         <p class="text-xs text-zinc-600 dark:text-zinc-300">
           Pretend a newer GitHub release exists to test the update badge. Only applies when dev mode
           is on.

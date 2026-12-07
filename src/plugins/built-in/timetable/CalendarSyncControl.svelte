@@ -911,11 +911,14 @@
   }
 
   .bsplus-cal-trigger:hover:not(.bsplus-cal-trigger--busy) {
-    transform: scale(1.03);
+    background: var(
+      --bsplus-cal-surface-muted,
+      color-mix(in srgb, var(--bsplus-cal-text, #fff) 8%, var(--bsplus-cal-surface, #232323))
+    ) !important;
   }
 
   .bsplus-cal-trigger:active:not(.bsplus-cal-trigger--busy) {
-    transform: scale(0.97);
+    opacity: 0.92;
   }
 
   .bsplus-cal-trigger--open,
@@ -1008,12 +1011,12 @@
     background: var(--bsplus-cal-surface, #fff);
     color: var(--bsplus-cal-text, #18181b);
     border: 1px solid var(--bsplus-cal-border, color-mix(in srgb, var(--bsplus-cal-text) 12%, transparent));
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     font-family: var(--bsplus-cal-font-family, var(--betterseqta-font-family, Rubik), sans-serif);
   }
 
   .bsplus-cal-menu:global(.dark) {
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
 
   .bsplus-cal-menu-header {
@@ -1025,7 +1028,7 @@
   .bsplus-cal-menu-title {
     display: block;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .bsplus-cal-menu-sub {
@@ -1108,7 +1111,6 @@
 
   .bsplus-cal-action--primary:hover:not(:disabled) {
     filter: brightness(1.06);
-    transform: scale(1.02);
   }
 
   .bsplus-cal-action--ghost {
@@ -1133,7 +1135,7 @@
   }
 
   .bsplus-cal-modal-backdrop:global(.dark) .bsplus-cal-modal {
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   }
 
   .bsplus-cal-modal {
@@ -1142,14 +1144,14 @@
     border-radius: 16px;
     background: var(--bsplus-cal-surface, #fff);
     color: var(--bsplus-cal-text, #111);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
     border: 1px solid color-mix(in srgb, var(--bsplus-cal-text, #111) 12%, transparent);
   }
 
   .bsplus-cal-modal-title {
     margin: 0 0 8px;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.3;
   }
 
@@ -1196,14 +1198,14 @@
     background: var(--bsplus-cal-surface, #fff);
     color: var(--bsplus-cal-text, #111);
     border: 1px solid color-mix(in srgb, var(--bsplus-cal-text, #111) 12%, transparent);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     text-align: center;
   }
 
   .bsplus-cal-disconnect-title {
     margin: 0 0 8px;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.3;
     color: #dc2626;
   }
@@ -1283,7 +1285,7 @@
     color: #fff;
     font-size: 13px;
     line-height: 1.4;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     pointer-events: none;
   }
 

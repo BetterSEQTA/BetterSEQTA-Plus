@@ -92,8 +92,8 @@
 
 .grid-view-title {
   font-size: 1.875rem !important;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1.2;
   color: var(--bsplus-overview-text);
   margin: 0 0 0.35rem;
@@ -238,7 +238,7 @@
 
 .column-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-overview-text);
   margin: 0;
   display: flex;
@@ -310,10 +310,9 @@
   padding: 0.25rem 0.75rem;
   border-radius: 6px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
+  letter-spacing: 0;
 }
 
 .label-subject {
@@ -489,7 +488,7 @@
 
 .visibility-panel-title {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--bsplus-overview-text);
   margin: 0 0 0.75rem;
 }
@@ -504,9 +503,8 @@
 
 .visibility-label {
   font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--bsplus-overview-muted);
   display: block;
   margin-bottom: 0.35rem;
@@ -597,7 +595,7 @@
 }
 
 .grade-display {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.875rem;
   padding: 0.375rem 0.75rem;
   border-radius: 6px;
@@ -636,101 +634,53 @@
   border-color: var(--background-secondary);
 }
 
-/* Column header gradients — softer tints, same status colours */
+/* Column header tints — flat surfaces, readable status hues */
 .column-upcoming .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #38bdf8 9%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, #0ea5e9 7%, var(--bsplus-overview-surface));
 }
 
 .column-due-soon .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #fbbf24 10%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, #eab308 7%, var(--bsplus-overview-surface));
 }
 
 .column-overdue .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #f87171 10%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, #ef4444 7%, var(--bsplus-overview-surface));
 }
 
 .column-submitted .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #f59e0b 9%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, #f59e0b 7%, var(--bsplus-overview-surface));
 }
 
 .column-marked .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #34d399 10%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, #10b981 7%, var(--bsplus-overview-surface));
 }
 
 .column-custom .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, var(--bsplus-overview-accent) 8%, var(--bsplus-overview-surface)) 100%
-  );
+  background: color-mix(in srgb, var(--bsplus-overview-accent) 6%, var(--bsplus-overview-surface));
 }
 
 .dark .column-upcoming .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #3b82f6 14%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, #38bdf8 11%, var(--bsplus-overview-surface-2));
 }
 
 .dark .column-due-soon .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #f59e0b 14%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, #facc15 11%, var(--bsplus-overview-surface-2));
 }
 
 .dark .column-overdue .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #ef4444 13%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, #f87171 11%, var(--bsplus-overview-surface-2));
 }
 
 .dark .column-submitted .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #d97706 12%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, #fb923c 10%, var(--bsplus-overview-surface-2));
 }
 
 .dark .column-marked .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, #10b981 13%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, #34d399 11%, var(--bsplus-overview-surface-2));
 }
 
 .dark .column-custom .column-header {
-  background: linear-gradient(
-    135deg,
-    var(--bsplus-overview-surface) 0%,
-    color-mix(in srgb, var(--bsplus-overview-accent) 12%, var(--bsplus-overview-surface-2)) 100%
-  );
+  background: color-mix(in srgb, var(--bsplus-overview-accent) 10%, var(--bsplus-overview-surface-2));
 }
 
 /* Subject filter view */
@@ -824,7 +774,7 @@
 .error-text {
   color: #ef4444;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   margin: 0 0 0.35rem;
 }
 
@@ -883,30 +833,13 @@
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
 .skeleton-element {
-  background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite linear;
+  background: #e4e4e7;
   border-radius: 4px;
 }
 
 .dark .skeleton-element {
-  background: linear-gradient(
-    90deg,
-    var(--background-primary) 0%,
-    var(--background-secondary) 50%,
-    var(--background-primary) 100%
-  );
-  background-size: 1000px 100%;
+  background: #52525b;
 }
 
 .skeleton-label {

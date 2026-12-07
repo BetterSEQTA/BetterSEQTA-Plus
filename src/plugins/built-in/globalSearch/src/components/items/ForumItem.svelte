@@ -18,8 +18,8 @@
   onclick={onclick}
   >
   <div class="flex items-center w-full">
-    <div class="flex-none scale-90 w-8 h-8 text-xl font-IconFamily flex items-center justify-center text-white bg-linear-to-br from-[#59aaf6] to-[#1b62c6] rounded-md">{item.metadata?.icon || '\uebe7'}</div>
-    <span class="ml-4 text-lg truncate {item.metadata?.closed ? 'line-through opacity-80' : ''}">
+    <div class="search-result-icon">{item.metadata?.icon || '\uebe7'}</div>
+    <span class="ml-3 truncate text-sm {item.metadata?.closed ? 'line-through opacity-80' : ''}">
       <HighlightedText text={item.text} term={searchTerm} matches={matches} />
     </span>
     <span class="flex-none ml-auto text-xs text-zinc-500 dark:text-zinc-400">
