@@ -6,21 +6,24 @@ import {
   appendFileSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readdirSync,
+  renameSync,
+  rmSync,
   readFileSync,
   unlinkSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-function zipDirectory(sourceRel, outRel) {
-  const sourceDir = join(root, sourceRel);
+function zipDirectory(sourceDir, outRel) {
   const outZip = join(root, outRel);
-  if (!existsSync(sourceDir)) throw new Error(`Missing build output: ${sourceRel}`);
+  if (!existsSync(sourceDir)) throw new Error(`Missing build output: ${sourceDir}`);
   const manifest = JSON.parse(readFileSync(join(sourceDir, "manifest.json"), "utf8"));
-  if (manifest.version !== version) throw new Error(`Rebuild ${sourceRel} for version ${version}`);
+  if (manifest.version !== version) throw new Error(`Rebuild ${sourceDir} for version ${version}`);
 
   mkdirSync(dirname(outZip), { recursive: true });
   if (existsSync(outZip)) unlinkSync(outZip);
@@ -48,14 +51,11 @@ const base =
 const chromeZip = `dist/${base}-chrome.zip`;
 const firefoxZip = `dist/${base}-firefox.zip`;
 
-if (!process.argv.includes("--sources-only")) {
-  zipDirectory("dist/chrome", chromeZip);
-  zipDirectory("dist/firefox", firefoxZip);
-  console.log(`Packaged ${chromeZip}\nPackaged ${firefoxZip}`);
-}
-
 const sourcesZip = `dist/${base}-sources.zip`;
-if (process.argv.includes("--sources") || process.argv.includes("--sources-only")) {
+const localRelease = !process.argv[2] && updateChannel === "stable";
+const archive = join(root, localRelease ? sourcesZip + ".tmp" : sourcesZip);
+
+if (localRelease || process.argv.includes("--sources")) {
   // Archive the committed source only, never local credentials or dependency folders.
   execFileSync("git", ["diff", "--quiet", "HEAD", "--"], { cwd: root, stdio: "inherit" });
   mkdirSync(join(root, "dist"), { recursive: true });
@@ -71,13 +71,39 @@ if (process.argv.includes("--sources") || process.argv.includes("--sources-only"
       "archive",
       "--format=zip",
       "--output",
-      join(root, sourcesZip),
+      archive,
       `--add-virtual-file=BUILD.txt:${instructions}`,
       "HEAD",
     ],
     { cwd: root, stdio: "inherit" },
   );
-  console.log(`Packaged ${sourcesZip}`);
+}
+
+// Build local store packages from exactly what the reviewer receives.
+const work = localRelease ? mkdtempSync(join(tmpdir(), "betterseqta-")) : root;
+try {
+  if (localRelease) {
+    const options = { cwd: work, stdio: "inherit" };
+    if (process.platform === "win32") execFileSync("tar.exe", ["-xf", archive], options);
+    else execFileSync("unzip", ["-q", archive], options);
+    const npm = { ...options, shell: process.platform === "win32" };
+    execFileSync("npm", ["ci"], npm);
+    execFileSync("npm", ["run", "build"], {
+      ...npm,
+      env: {
+        ...process.env,
+        GH_RELEASE_UPDATE_CHECK: "false",
+        UPDATE_CHANNEL: "stable",
+        BUILD_LABEL: "",
+      },
+    });
+  }
+  zipDirectory(join(work, "dist/chrome"), chromeZip);
+  zipDirectory(join(work, "dist/firefox"), firefoxZip);
+  if (localRelease) renameSync(archive, join(root, sourcesZip));
+  console.log(`Packaged ${chromeZip}\nPackaged ${firefoxZip}`);
+} finally {
+  if (localRelease) rmSync(work, { recursive: true, force: true });
 }
 
 if (process.env.GITHUB_OUTPUT) {
